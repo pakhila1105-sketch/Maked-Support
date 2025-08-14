@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Masked Support - Conversations</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e1f5fe;
+      color: #f0f3f5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0 20px;
+    }
+
+    header {
+      background-color: #ffffff;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      height: 50px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      color: #01579b;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #1162dd;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: rgba(17, 98, 221, 0.1);
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-right: 2px solid #81d4fa;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #0277bd;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .profile {
+      background-color: #e1f5fe;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .profile:hover {
+      background-color: #b3e5fc;
+    }
+
+    .profile-name {
+      font-size: 14px;
+      font-weight: bold;
+      color: #01579b;
+      margin-left: 10px;
+    }
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      padding: 20px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .chat-header {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #0277bd;
+    }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid #81d4fa;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      background-color: #f1f8e9;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .message {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: #b3e5fc;
+      max-width: 70%;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #01579b;
+    }
+
+    .message.you {
+      background-color: #81d4fa;
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .chat-input textarea {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #81d4fa;
+      font-size: 14px;
+      resize: none;
+      color: #0277bd;
+      background-color: #e1f5fe;
+    }
+
+    .chat-input button {
+      background-color: #0288d1;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .chat-input button:hover {
+      background-color: #0277bd;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .chat-container {
+        padding: 10px;
+      }
+
+      .chat-input textarea {
+        font-size: 13px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <img src="C:\Users\HP\Desktop\logo.jpg" alt="Masked Support Logo" class="logo" />
+        <h1>Masked Support</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chats.html">Chats</a></li>
+          <li><a href="notifications.html">Notifications</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login.html">Signin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div style="display: flex; flex: 1; gap: 20px;">
+    <!-- Sidebar -->
+    <div class="sidebar" id="userList">
+      <h2>Conversations</h2>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-container">
+      <div class="chat-header" id="chatHeader">Select a conversation</div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="chat-input">
+        <textarea id="messageInput" rows="2" placeholder="Type your message..."></textarea>
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const replies = [
+      "Thanks for checking in!",
+      "I'm doing okay, just a bit stressed lately.",
+      "Appreciate you reaching out.",
+      "That's really kind of you to say.",
+      "Hope you're doing well too.",
+      "Yeah, I’ve been working on that!",
+      "Let’s catch up soon!"
+    ];
+
+    const users = [
+      { id: 1, name: "Ananya Sharma", messages: [
+        { sender: "them", text: "Hey! How are you feeling today?" },
+        { sender: "you", text: "Bit overwhelmed but managing." }
+      ]},
+      { id: 2, name: "Rahul Mehta", messages: [
+        { sender: "them", text: "Just checking in on you!" },
+        { sender: "you", text: "Thanks man, that means a lot." }
+      ]},
+      { id: 3, name: "Priya Kapoor", messages: [
+        { sender: "them", text: "What's up? How have you been?" },
+        { sender: "you", text: "Been good, just working on things." }
+      ]},
+      { id: 4, name: "Vikram Jain", messages: [
+        { sender: "them", text: "Can we talk later? Need your advice." },
+        { sender: "you", text: "Sure! Let me know when." }
+      ]},
+      { id: 5, name: "Sita Nair", messages: [
+        { sender: "them", text: "I need your input on something important." },
+        { sender: "you", text: "Of course, happy to help." }
+      ]},
+      { id: 6, name: "Amit Desai", messages: [
+        { sender: "them", text: "Long time no see! How's everything?" },
+        { sender: "you", text: "Everything’s good! Let’s catch up soon." }
+      ]},
+      { id: 7, name: "Meena Reddy", messages: [
+        { sender: "them", text: "Let’s catch up over the weekend." },
+        { sender: "you", text: "Sounds like a great idea!" }
+      ]},
+      { id: 8, name: "Rajeev Kumar", messages: [
+        { sender: "them", text: "I’ve been thinking about you a lot lately." },
+        { sender: "you", text: "Thank you for checking in!" }
+      ]},
+      { id: 9, name: "Saurabh Singh", messages: [
+        { sender: "them", text: "How are things going on your end?" },
+        { sender: "you", text: "Busy, but managing. How about you?" }
+      ]},
+      { id: 10, name: "Neha Sharma", messages: [
+        { sender: "them", text: "Hey! Have you been doing alright?" },
+        { sender: "you", text: "Yes, been working a lot lately." }
+      ]}
+    ];
+
+    const userList = document.getElementById("userList");
+    const chatHeader = document.getElementById("chatHeader");
+    const chatBox = document.getElementById("chatBox");
+    const messageInput = document.getElementById("messageInput");
+
+    let activeUser = null;
+
+    function renderUserList() {
+      users.forEach(user => {
+        const profile = document.createElement("div");
+        profile.className = "profile";
+        profile.innerHTML = `<div class="profile-name">${user.name}</div>`;
+        profile.onclick = () => openChat(user.id);
+        userList.appendChild(profile);
+      });
+    }
+
+    function openChat(userId) {
+      activeUser = users.find(u => u.id === userId);
+      chatHeader.textContent = `Chat with ${activeUser.name}`;
+      renderMessages();
+    }
+
+    function renderMessages() {
+      chatBox.innerHTML = '';
+      activeUser.messages.forEach(msg => {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `message ${msg.sender === 'you' ? 'you' : ''}`;
+        msgDiv.textContent = msg.text;
+        chatBox.appendChild(msgDiv);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = messageInput.value.trim();
+      if (text && activeUser) {
+        activeUser.messages.push({ sender: 'you', text });
+        renderMessages();
+        messageInput.value = '';
+
+        setTimeout(() => {
+          const reply = replies[Math.floor(Math.random() * replies.length)];
+          activeUser.messages.push({ sender: 'them', text: reply });
+          renderMessages();
+        }, 1500);
+      }
+    }
+
+    renderUserList();
+  </script>
+</body>
+
+</html>

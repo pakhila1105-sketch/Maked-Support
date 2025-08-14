@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASKED SUPPORT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #e0f7ff 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+
+        header {
+            background-color: #ffffff;
+            color: #004080;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header img {
+            height: 60px;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 600;
+            margin: 0 auto;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0077b6;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        aside {
+            flex: 1 1 100%;
+            background-color: #f0fbff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        aside h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        aside ul {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            list-style: none;
+            padding-left: 0;
+            gap: 15px;
+        }
+
+        aside ul li {
+            background: #e6f7ff;
+            border: 1px solid #bde0fe;
+            border-radius: 10px;
+            padding: 10px 20px;
+            text-align: center;
+            flex: 1 1 150px;
+            transition: background 0.3s ease;
+        }
+
+        aside ul li:hover {
+            background: #d0f0ff;
+        }
+
+        aside a {
+            text-decoration: none;
+            color: #004080;
+            font-weight: 500;
+            display: block;
+        }
+
+        main {
+            flex: 2 1 600px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #004080;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #problem-text, #category-select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #f7fcff;
+        }
+
+        #submit-problem {
+            padding: 10px 25px;
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        #chat-box {
+            background: #f2fbff;
+            border: 1px solid #cceeff;
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .chat-message {
+            background-color: #e6f7ff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            border: 1px solid #bde0fe;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            aside, main {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="C:\Users\HP\Desktop\logo.jpg" alt="Masked Support Logo" class="logo" />
+        </div>
+        <h1>MASKED SUPPORT</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chats.html">Chats</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <h2>Share Under a Category</h2>
+            <div id="problem-description">
+                <!-- Category selection should be before problem description -->
+                <select id="category-select">
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Mental Illness">Mental Illness</option>
+                    <option value="Depression">Depression</option>
+                    <option value="Anxiety">Anxiety</option>
+                    <option value="Experiences">Experiences</option>
+                </select>
+
+                <textarea id="problem-text" rows="6" placeholder="Describe your feelings, experiences, or thoughts..."></textarea>
+
+                <label style="display: flex; align-items: center; margin: 10px 0;">
+                    <input type="checkbox" id="anonymous-check" style="margin-right: 8px;">
+                    Post anonymously
+                </label>
+
+                <div id="notification" style="text-align: center; color: green; font-weight: 500; margin-bottom: 10px;"></div>
+                <button id="submit-problem">Submit</button>
+                <h3><b>Healing takes time, and asking for help is a courageous step.</b></h3>
+            </div>
+
+            <h3 style="margin-top: 30px; text-align: center;">Problems which are shared by you:</h3>
+            <div id="chat-box"></div>
+        </main>
+    </div>
+
+    <script>
+        function navigate(page) {
+            alert(page + " page is under construction or coming soon!");
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = JSON.parse(localStorage.getItem('submittedProblems')) || [];
+            saved.forEach(item => renderMessage(item.category, item.text, item.anonymous));
+        });
+
+        document.getElementById('submit-problem').addEventListener('click', () => {
+            const text = document.getElementById('problem-text').value;
+            const category = document.getElementById('category-select').value;
+            const anonymous = document.getElementById('anonymous-check').checked;
+
+            if (text.trim() && category) {
+                renderMessage(category, text, anonymous);
+                saveProblem(category, text, anonymous);
+
+                document.getElementById('problem-text').value = '';
+                document.getElementById('category-select').value = '';
+                document.getElementById('anonymous-check').checked = false;
+
+                const notification = document.getElementById('notification');
+                notification.textContent = 'Your post has been submitted successfully!';
+                setTimeout(() => {
+                    notification.textContent = '';
+                }, 3000);
+            }
+        });
+
+        function renderMessage(category, text, anonymous) {
+            const chatBox = document.getElementById('chat-box');
+            const newMessage = document.createElement('div');
+            newMessage.classList.add('chat-message');
+            newMessage.innerHTML = `<strong>${category}</strong><br>${anonymous ? 'Posted anonymously' : 'User'}: ${text}`;
+            chatBox.appendChild(newMessage);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function saveProblem(category, text, anonymous) {
+            const saved = JSON.parse(localStorage.getItem('submittedProblems')) || [];
+            saved.push({ category, text, anonymous });
+            localStorage.setItem('submittedProblems', JSON.stringify(saved));
+        }
+    </script>
+</body>
+</html>

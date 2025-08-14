@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sharing - Home</title>
+    <link rel="stylesheet" href="styles.css">
+
+
+    <style>
+        .container {
+            display: flex;
+        }
+        aside {
+            width: 20%;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            width: 80%;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Anonymous Problem Sharing</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h2>Categories</h2>
+            <ul>
+                <li><a href="category.html?category=Mental%20Illness">Mental Illness</a></li>
+                <li><a href="category.html?category=Depression">Depression</a></li>
+                <li><a href="category.html?category=Anxiety">Anxiety</a></li>
+                <li><a href="category.html?category=Experiences">Experiences</a>
+            </ul>
+        </aside>
+
+        <main>
+            <h2>Existing Problems</h2>
+            <div id="problem-list">
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Problem Sharing - Notifications</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .notification {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+        .reply-button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Anonymous Problem Sharing</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Notifications</h2>
+        <div id="notification-list">
+            <!-- Static example notifications -->
+            <div class="notification">
+                <p><strong>New Reply:</strong> Someone replied to your problem about anxiety.</p>
+                <p><em>2 hours ago</em></p>
+                <button class="reply-button" data-chat-id="1">Reply</button>
+            </div>
+            <div class="notification">
+                <p><strong>New Problem Submitted:</strong> A new problem about depression has been submitted.</p>
+                <p><em>4 hours ago</em></p>
+                <button class="reply-button" data-chat-id="2">Reply</button>
+            </div>
+            <div class="notification">
+                <p><strong>System Update:</strong> The system will undergo maintenance tonight at 12:00 AM.</p>
+                <p><em>1 day ago</em></p>
+                <button class="reply-button" data-chat-id="3">Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+let problems = [
+    { id: 1, category: "Mental Illness", description: "I'm feeling overwhelmed with stress." },
+    { id: 2, category: "Depression", description: "Struggling with low mood lately." },
+    { id: 3, category: "Anxiety", description: "Dealing with anxiety attacks frequently." },
+];
+
+let replies = [
+    { problemId: 1, user: "User 3", message: "Reply to Problem 1" },
+    { problemId: 2, user: "User 4", message: "Reply to Problem 2" }
+];
+
+function renderProblemDescription(category) {
+    const categoryTitle = document.getElementById('category-title');
+    categoryTitle.innerText = category;
+
+    const problemDescription = document.getElementById('problem-description');
+    const problemText = document.getElementById('problem-text');
+    const submitButton = document.getElementById('submit-problem');
+
+    submitButton.addEventListener('click', () => {
+        const newProblem = {
+            id: problems.length + 1,
+            category: category,
+            description: problemText.value.trim() 
+        };
+        problems.push(newProblem);
+        problemText.value = '';
+        const newProblemElement = document.createElement('div');
+        newProblemElement.classList.add('problem');
+        newProblemElement.innerHTML = `<h3>${newProblem.category}</h3><p>${newProblem.description}</p>`;
+        document.getElementById('problem-list').appendChild(newProblemElement);
+    });
+
+
+    const repliesContainer = document.getElementById('replies');
+    repliesContainer.innerHTML = '';
+    const currentProblemReplies = replies.filter(reply => reply.problemId === category); // Filter replies for the current problem
+    if (currentProblemReplies.length > 0) {
+        currentProblemReplies.forEach(reply => {
+            const replyElement = document.createElement('div');
+            replyElement.classList.add('reply');
+            replyElement.innerHTML = `<p>${reply.user}: ${reply.message}</p>`;
+            repliesContainer.appendChild(replyElement);
+        });
+    } else {
+        const noReplies = document.createElement('p');
+        noReplies.textContent = 'No replies yet.';
+        repliesContainer.appendChild(noReplies);
+    }
+}
+
+function getParameterByName(name) {
+    const url = new URL(window.location.href);
+    return url.searchParams.get(name);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const category = getParameterByName('category');
+    renderProblemDescription(category);
+});
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const notificationList = document.getElementById('notification-list');
+
+    // Example notifications
+    const notifications = [
+        {
+            id: 1,
+            title: 'New Reply',
+            message: 'Someone replied to your problem about anxiety.',
+            time: '2 hours ago'
+        },
+        {
+            id: 2,
+            title: 'New Problem Submitted',
+            message: 'A new problem about depression has been submitted.',
+            time: '4 hours ago'
+        },
+        {
+            id: 3,
+            title: 'System Update',
+            message: 'The system will undergo maintenance tonight at 12:00 AM.',
+            time: '1 day ago'
+        }
+    ];
+
+    // Function to display a notification
+    function displayNotification(notification) {
+        const notificationDiv = document.createElement('div');
+        notificationDiv.className = 'notification';
+
+        const notificationTitle = document.createElement('p');
+        notificationTitle.innerHTML = `<strong>${notification.title}:</strong> ${notification.message}`;
+        notificationDiv.appendChild(notificationTitle);
+
+        const notificationTime = document.createElement('p');
+        notificationTime.innerHTML = `<em>${notification.time}</em>`;
+        notificationDiv.appendChild(notificationTime);
+
+        const replyButton = document.createElement('button');
+        replyButton.className = 'reply-button';
+        replyButton.textContent = 'Reply';
+        replyButton.dataset.chatId = notification.id; // Add chat ID to the button
+        notificationDiv.appendChild(replyButton);
+
+        // Add event listener to the reply button
+        replyButton.addEventListener('click', function() {
+            const chatId = replyButton.dataset.chatId;
+            window.location.href = `chats.html?chatId=${chatId}`; // Redirect to chats.html with chat ID
+        });
+
+        notificationList.appendChild(notificationDiv);
+    }
+
+    // Display each notification
+    notifications.forEach(notification => {
+        displayNotification(notification);
+    });
+});
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const chatContainer = document.getElementById('chat-container');
+    const replyText = document.getElementById('reply-text');
+    const submitReplyButton = document.getElementById('submit-reply');
+
+    // Example chats
+    const chats = {
+        1: [
+            { sender: 'User1', message: 'I am experiencing anxiety. Any suggestions?' },
+            { sender: 'User2', message: 'Try to practice mindfulness and meditation.' }
+        ],
+        2: [
+            { sender: 'User1', message: 'I am feeling depressed. What should I do?' },
+            { sender: 'User2', message: 'It’s important to talk to a therapist or counselor.' }
+        ],
+        3: [
+            { sender: 'System', message: 'The system will undergo maintenance tonight at 12:00 AM.' }
+        ],
+        4: [
+            { sender: 'User3', message: 'I have been feeling very stressed due to work pressure.' },
+            { sender: 'User4', message: 'Try to manage your time better and take breaks when needed.' }
+        ],
+        5: [
+            { sender: 'User5', message: 'How do you deal with imposter syndrome?' },
+            { sender: 'User6', message: 'Remind yourself of your accomplishments and talk to a mentor.' }
+        ]
+    };
+
+    // Function to get URL query parameter
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    // Function to display chat messages
+    function displayChatMessages(chatId) {
+        chatContainer.innerHTML = '';
+        const messages = chats[chatId] || [];
+        messages.forEach(msg => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            messageDiv.textContent = `${msg.sender}: ${msg.message}`;
+            chatContainer.appendChild(messageDiv);
+        });
+    }
+
+    // Get the chatId from the URL
+    const chatId = getQueryParam('chatId');
+    if (chatId) {
+        displayChatMessages(chatId);
+    } else {
+        // Display a default message if no chatId is provided
+        chatContainer.innerHTML = '<p>Select a chat to view the messages.</p>';
+    }
+
+    // Handle reply submission
+    submitReplyButton.addEventListener('click', function() {
+        const replyTextValue = replyText.value.trim();
+        if (replyTextValue) {
+            // Normally, you would send the reply to the server here
+            console.log(`Reply submitted for chat ${chatId}: ${replyTextValue}`);
+            // Add the new message to the chat (this would normally be done after a successful server response)
+            if (!chats[chatId]) {
+                chats[chatId] = [];
+            }
+            chats[chatId].push({ sender: 'You', message: replyTextValue });
+            displayChatMessages(chatId);
+            replyText.value = '';
+        } else {
+            alert('Please enter a reply.');
+        }
+    });
+});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Anonymous Problem Sharing - Settings</title>
+    <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Anonymous Help</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Settings</h2>
+        <ul>
+            <li><a href="#">Saved messages</a></li>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">T&C</a></li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ece6e6;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    background-color: #007bff;
+    color: #fdfcfe;
+    padding: 10px 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav ul {
+    list-style-type: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-right: 20px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+aside {
+    flex: 1;
+    margin-right: 20px;
+}
+
+aside h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+aside ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+aside ul li {
+    margin-bottom: 10px;
+}
+
+aside ul li a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    flex: 3;
+}
+
+main h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#problem-list, #chat-box, #notification-list {
+    border: 1px solid #ccc;
+    padding: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#problem-list .problem {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+#chat-box .chat-message {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+#notification-list .notification {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+
+.container ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.container ul li {
+    margin-bottom: 10px;
+}
+
+.container ul li a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container ul li a:hover {
+    text-decoration: underline;
+}
+
+

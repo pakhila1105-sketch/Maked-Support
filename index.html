@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masked Support - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #ffffff, #cceeff); /* Updated gradient */
+            color: #222;
+            line-height: 1.5;
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        header {
+            background-color: #ffffffee;
+            padding: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 40px;
+        }
+
+        header img {
+            height: 80px;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #0077b6; /* Blue color for header */
+            margin-left: 15px;
+            flex-grow: 1;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0077b6; /* Blue color for links */
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            padding: 30px 40px;
+        }
+
+        aside {
+            width: 25%;
+            background-color: #f0faff; /* Light sky blue background for aside */
+            padding: 20px;
+            border-radius: 10px;
+            margin-right: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.04);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        aside h2,
+        .problem-list h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: #005577; /* Darker blue for headings */
+            border-bottom: 2px solid #00aaff;
+            padding-bottom: 5px;
+        }
+
+        aside ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 14px;
+        }
+
+        aside ul li {
+            margin-bottom: 10px;
+        }
+
+        aside a {
+            color: #444;
+            text-decoration: none;
+        }
+
+        aside a:hover {
+            color: #0077cc;
+        }
+
+        .problem-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.2s ease;
+        }
+
+        .problem-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .problem-item a {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #0077b6; /* Blue color for problem links */
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .problem-item a:hover {
+            text-decoration: underline;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+        }
+
+        /* Category Colors */
+        .problem-item.mental-illness .category-tag {
+            background-color: #5a4fcf;
+        }
+
+        .problem-item.depression .category-tag {
+            background-color: #cc3c3c;
+        }
+
+        .problem-item.anxiety .category-tag {
+            background-color: #f39c12;
+        }
+
+        .problem-item.experiences .category-tag {
+            background-color: #27ae60;
+        }
+
+        .thought {
+            background-color: #f8faff; /* Light sky blue background for thought section */
+            padding: 15px 20px;
+            border-left: 4px solid #0077b6; /* Blue border for thought section */
+            margin-bottom: 30px;
+            border-radius: 8px;
+            font-size: 13px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            aside,
+            main {
+                width: 100%;
+                margin: 0 0 20px 0;
+            }
+
+            header .container {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0 20px;
+            }
+
+            header h1 {
+                margin: 15px 0;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            body {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\logo.jpg" alt="Masked Support Logo" />
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Signin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h2>Categories</h2>
+            <ul>
+                <li><a href="category.html?category=Mental%20Illness">Mental Illness</a></li>
+                <li><a href="category.html?category=Depression">Depression</a></li>
+                <li><a href="category.html?category=Anxiety">Anxiety</a></li>
+                <li><a href="category.html?category=Experiences">Experiences</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <div class="thought">
+                <h2>Thought of the Day</h2>
+                <p>"You don't have to control your thoughts. You just have to stop letting them control you." – Dan Millman</p>
+            </div>
+
+            <div class="problem-list">
+                <h2>Real Stories & Shared Problems</h2>
+                <div id="problem-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const problemList = document.getElementById('problem-list');
+
+            const problems = [
+                {
+                    id: 1,
+                    category: 'Mental Illness',
+                    description: 'I’ve been diagnosed with bipolar disorder and it has affected my career and relationships. Looking for people who understand.'
+                },
+                {
+                    id: 2,
+                    category: 'Depression',
+                    description: 'After losing a loved one, I fell into deep depression. Sharing this to find ways to cope.'
+                },
+                {
+                    id: 3,
+                    category: 'Anxiety',
+                    description: 'Daily anxiety makes it hard for me to go to work or even socialize. How do others deal with this?'
+                },
+                {
+                    id: 4,
+                    category: 'Experiences',
+                    description: 'I overcame social anxiety over 2 years with therapy and support. Happy to share tips!'
+                }
+            ];
+
+            function displayProblems() {
+                problemList.innerHTML = '';
+                problems.forEach(problem => {
+                    const problemDiv = document.createElement('div');
+                    problemDiv.className = `problem-item ${problem.category.toLowerCase().replace(/\s/g, '-')}`;
+                    problemDiv.innerHTML = `
+                        <div class="category-tag">${problem.category}</div>
+                        <p>${problem.description}</p>
+                        <a href="chats.html?problemId=${problem.id}">View Chat</a>
+                    `;
+                    problemList.appendChild(problemDiv);
+                });
+            }
+
+            displayProblems();
+        });
+    </script>
+</body>
+
+</html>
+

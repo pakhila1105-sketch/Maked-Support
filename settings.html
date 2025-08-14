@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings - MASKED SUPPORT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #e0f7fa, #b3e5fc);
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0 40px;
+      flex-wrap: wrap;
+    }
+
+    header img {
+      width: 100px;
+      height: auto;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #0277bd;
+      font-weight: bold;
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #0277bd;
+      color: #ffffff;
+    }
+
+    main.container {
+      width: 100%;
+      padding: 120px 40px 40px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      font-size: 32px;
+      color: #0277bd;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    section {
+      background-color: #ffffff;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    section h3 {
+      font-size: 22px;
+      color: #0277bd;
+      margin-bottom: 10px;
+    }
+
+    section p, section ul {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    section ul {
+      padding-left: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    form input, form textarea {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+
+    fieldset {
+      border: none;
+      padding: 0;
+    }
+
+    .radio-group label {
+      margin-right: 15px;
+    }
+
+    .submit-btn {
+      background-color: #0277bd;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #0288d1;
+    }
+
+    .section-footer {
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: center;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+
+      main.container {
+        padding: 120px 20px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <img src="C:\Users\HP\Desktop\logo.jpg" alt="Masked Support Logo" />
+      <h1>MASKED SUPPORT</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chats.html">Chats</a></li>
+          <li><a href="notifications.html">Notifications</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="signout.html">Sign Out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h3>Saved Messages</h3>
+      <p>Feature coming soon... Stay tuned!</p>
+    </section>
+
+    <section>
+      <h3>Help</h3>
+      <ul>
+        <li>FAQs (Frequently Asked Questions)</li>
+        <li>User Guides/Tutorials</li>
+        <li>Search Function</li>
+        <li>Troubleshooting</li>
+        <li>Contact Support (Live Chat, Email, Phone)</li>
+        <li>Community Forum</li>
+        <li>Product Documentation</li>
+        <li>Policies (Privacy, Terms of Service)</li>
+        <li>Accessibility Information</li>
+        <li>Feedback or Suggestions</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Terms & Conditions</h3>
+      <p>
+        By using this website, you agree to the rules outlined in the Terms and Conditions. This includes keeping your account info secure, using the website lawfully, and acknowledging that content is owned and protected by copyright. The site is offered "as-is" and may link to third-party sites. Violations may result in suspension or termination.
+      </p>
+    </section>
+
+    <section>
+      <h3>Feedback Form</h3>
+      <form action="#" method="POST">
+        <label for="userid"><i class="fa fa-user"></i> User ID</label>
+        <input type="text" id="userid" name="userid" required />
+
+        <label for="email"><i class="fa fa-envelope"></i> Email Address</label>
+        <input type="email" id="email" name="email" required />
+
+        <fieldset class="radio-group">
+          <legend><i class="fa fa-face-smile"></i> Are you satisfied with our service?</legend>
+          <label><input type="radio" name="satisfy" value="yes" checked /> Yes</label>
+          <label><input type="radio" name="satisfy" value="no" /> No</label>
+        </fieldset>
+
+        <label for="msg"><i class="fa fa-comments"></i> Write your suggestions:</label>
+        <textarea id="msg" name="msg" rows="4" required></textarea>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </section>
+
+    <div class="section-footer">
+      <p>&copy; 2025 Masked Support. All rights reserved.</p>
+    </div>
+  </main>
+</body>
+</html>

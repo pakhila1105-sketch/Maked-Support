@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Anonymous Sharing - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .container {
+            display: flex;
+        }
+        aside {
+            width: 20%;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            width: 80%;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\aaa\1.jpg" alt="Invisible Shoulder" width="250" height="150">
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Signin </a></li>
+            
+                   
+
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <script src="script.js"></script>
+
+    <div class="container">
+        <aside>
+            <h2>Categories</h2>
+            <ul>
+                <li><a href="category.html?category=Mental%20Illness">Mental Illness</a></li>
+                <li><a href="category.html?category=Depression">Depression</a></li>
+                <li><a href="category.html?category=Anxiety">Anxiety</a></li>
+                <li><a href="category.html?category=Experiences">Experiences</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <div class="problem-list">
+                <h2>Existing Problems</h2>
+                <div id="problem-list">
+                
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const problemList = document.getElementById('problem-list');
+
+            
+            const problems = [
+                {
+                    id: 1,
+                    category: 'Mental Illness',
+                    description: 'I am experiencing severe anxiety and don’t know how to cope.'
+                },
+                {
+                    id: 2,
+                    category: 'Depression',
+                    description: 'I feel depressed all the time and need help.'
+                },
+                {
+                    id: 3,
+                    category: 'Anxiety',
+                    description: 'I have anxiety attacks and need advice on managing them.'
+                },
+                {
+                    id: 4,
+                    category: 'Experiences',
+                    description: 'I would like to share my experience dealing with mental illness.'
+                }
+            ];
+
+            
+            function displayProblems() {
+                problemList.innerHTML = '';
+                problems.forEach(problem => {
+                    const problemDiv = document.createElement('div');
+                    problemDiv.className = 'problem-item';
+                    problemDiv.innerHTML = `
+                        <p><strong>Category:</strong> ${problem.category}</p>
+                        <p>${problem.description}</p>
+                        <a href="chats.html?problemId=${problem.id}">View Chat</a>
+                    `;
+                    problemList.appendChild(problemDiv);
+                });
+            }
+
+            displayProblems();
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>MASKED SUPPORT</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        
+        .container {
+            display: flex;
+        }
+        aside {
+            width: 20%;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        main {
+            width: 80%;
+            padding: 20px;
+        }
+        #chat-box {
+            border: 2px solid #ccc;
+            padding: 1px;
+            margin-top: 20px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+        .chat-message {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\aaa\1.jpg" alt="Invisible Shoulder" width="250" height="150">
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h2>Categories</h2>
+            <ul>
+                <li><a href="category.html?category=Mental%20Illness">Mental Illness</a></li>
+                <li><a href="category.html?category=Depression">Depression</a></li>
+                <li><a href="category.html?category=Anxiety">Anxiety</a></li>
+                <li><a href="category.html?category=Experiences">Experiences</a></li>
+            </ul>
+        </aside>
+        
+        <main>
+            <h2 id="category-title">Category</h2>
+            <div id="problem-description">
+                <textarea id="problem-text" rows="4" placeholder="Describe your problem..."></textarea>
+                <button id="submit-problem">Submit</button>
+            </div>
+            
+            <div id="replies"></div>
+
+            <h3>Problems you have submitted previously</h3>
+            <div id="chat-box">
+                <div class="chat-message">I feel overwhelmed by anxiety and can't focus on my daily tasks.</div>
+                <div class="chat-message">Today I was very happy because I got a good rank in SAAT.</div>
+                <div class="chat-message">I have difficulty focusing on studies due to depression.</div>
+                <div class="chat-message">I'm struggling with panic attacks and don't know how to manage them.</div>
+                <div class="chat-message">These days, my health is not supporting me.</div>
+            </div>
+            <h3><b>Healing takes time, and asking for help is a courageous step</b></h3>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MASKED SUPPORT - Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007bff;
+            color: #050505;
+            padding: 10px 0;
+        }
+        header h1 {
+            text-align: center;
+            margin: 0;
+        }
+        header nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 10px 0 0;
+        }
+        header nav ul li {
+            margin: 0 10px;
+        }
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        .chat-message {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .chat-message img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .chat-message .message-content {
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1;
+        }
+        .reply-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #reply-text {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            resize: none;
+        }
+        #submit-reply {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #submit-reply:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\aaa\1.jpg" alt="Invisible Shoulder" width="250" height="150"> 
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Chat</h2>
+        <div id="chat-container"></div>
+        <div class="reply-section">
+            <textarea id="reply-text" placeholder="Type your reply here..."></textarea>
+            <button id="submit-reply">Submit</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chat-container');
+            const replyText = document.getElementById('reply-text');
+            const submitReplyButton = document.getElementById('submit-reply');
+
+            // Example chats
+            const chats = {
+                1: [
+                    { sender: 'User1', message: 'I am experiencing anxiety. Any suggestions?', avatar: 'data:image/png;C' }
+                ],
+                2: [
+                    { sender: 'User1', message: 'I am feeling depressed. What should I do?', avatar: 'data:image/png;' }
+                ]
+            };
+
+        
+            function getQueryParam(param) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(param);
+            }
+
+        
+            function displayChatMessages(problemId) {
+                chatContainer.innerHTML = '';
+                const messages = chats[problemId] || [];
+                const replies = JSON.parse(localStorage.getItem('replies')) || {};
+                const combinedMessages = messages.concat(replies[problemId] || []);
+                combinedMessages.forEach(msg => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'chat-message';
+                    const avatarImg = document.createElement('img');
+                    avatarImg.src = msg.avatar;
+                    avatarImg.alt = 'MU';
+                    const messageContent = document.createElement('div');
+                    messageContent.className = 'message-content';
+                    const senderName = msg.sender || 'Unknown User'; 
+                    messageContent.textContent = `${senderName}: ${msg.message}`;
+                    messageDiv.appendChild(avatarImg);
+                    messageDiv.appendChild(messageContent);
+                    chatContainer.appendChild(messageDiv);
+                });
+            }
+
+            
+            const problemId = getQueryParam('problemId');
+            if (problemId) {
+                displayChatMessages(problemId);
+            } else {
+                chatContainer.innerHTML = '<p>Select a chat to view the messages.</p>';
+            }
+
+            
+            submitReplyButton.addEventListener('click', function() {
+                const replyTextValue = replyText.value.trim();
+                if (replyTextValue) {
+                    
+                    let replies = JSON.parse(localStorage.getItem('replies')) || {};
+                    if (!replies[problemId]) {
+                        replies[problemId] = [];
+                    }
+                    replies[problemId].push({ sender: 'You', message: replyTextValue, avatar: 'your-avatar.png' });
+                    localStorage.setItem('replies', JSON.stringify(replies));
+
+                
+                    displayChatMessages(problemId);
+
+                    
+                    replyText.value = '';
+                } else {
+                    alert('Please enter a reply.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Problem Sharing - Help</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .container {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Anonymous Problem Sharing</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="help.html">Help</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Help</h2>
+        <h3>Overview</h3>
+        <p>Welcome to Anonymous Problem Sharing, a platform where you can share your problems anonymously and receive support from the community. Here’s a brief overview of how to navigate and use the website:</p>
+
+        <h3>Home</h3>
+        <p>The Home page displays existing problems shared by users. You can browse through different categories using the sidebar.</p>
+
+        <h3>Chats</h3>
+        <p>In the Chats section, you can participate in discussions and support others by replying to their problems. You can also submit your replies to ongoing chats here.</p>
+
+        <h3>Categories</h3>
+        <p>Under each category (such as Mental Illness, Depression, Anxiety, and Experiences), you can share your specific problems and view replies from others.</p>
+
+        <h3>Notifications</h3>
+        <p>The Notifications page keeps you updated on replies to your problems and other activities on the platform.</p>
+
+        <h3>Settings</h3>
+        <p>In the Settings section, you can customize your user preferences and manage your account details.</p>
+
+        <h3>Submitting a Problem</h3>
+        <p>To submit a problem, navigate to the relevant category, describe your problem in the provided text area, and click 'Submit'. Your problem will be posted anonymously for others to see and respond to.</p>
+
+        <h3>Replying to Problems</h3>
+        <p>To reply to a problem, go to the Chats section, type your response in the reply form, and click 'Submit'. Your reply will be posted anonymously.</p>
+
+        <p>If you have any further questions, feel free to reach out to our support team.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Anonymous Problem Sharing - Help</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .container {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="help.html">Help</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Help</h2>
+        <h3>Overview</h3>
+        <p>Welcome to Anonymous Problem Sharing, a platform where you can share your problems anonymously and receive support from the community. Here’s a brief overview of how to navigate and use the website:</p>
+
+        <h3>Home</h3>
+        <p>The Home page displays existing problems shared by users. You can browse through different categories using the sidebar.</p>
+
+        <h3>Chats</h3>
+        <p>In the Chats section, you can participate in discussions and support others by replying to their problems. You can also submit your replies to ongoing chats here.</p>
+
+        <h3>Categories</h3>
+        <p>Under each category (such as Mental Illness, Depression, Anxiety, and Experiences), you can share your specific problems and view replies from others.</p>
+
+        <h3>Notifications</h3>
+        <p>The Notifications page keeps you updated on replies to your problems and other activities on the platform.</p>
+
+        <h3>Settings</h3>
+        <p>In the Settings section, you can customize your user preferences and manage your account details.</p>
+
+        <h3>Submitting a Problem</h3>
+        <p>To submit a problem, navigate to the relevant category, describe your problem in the provided text area, and click 'Submit'. Your problem will be posted anonymously for others to see and respond to.</p>
+
+        <h3>Replying to Problems</h3>
+        <p>To reply to a problem, go to the Chats section, type your response in the reply form, and click 'Submit'. Your reply will be posted anonymously.</p>
+
+        <p>If you have any further questions, feel free to reach out to our support team.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+
+        
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("https://img.freepik.com/free-vector/multirracial-template_23-2147514693.jpg?t=st=1720675700~exp=1720679300~hmac=ade08443925f5441d83ad0384d024141f0d2f3345598b373b92b6c7343762f25&w=740");
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("https://media.istockphoto.com/id/905468588/photo/you-can-achieve-a-lot-more-as-a-team.jpg?s=612x612&w=0&k=20&c=CwiZu-pStNkTM5lg4cwblT1eBiLXRRHxn5jpqBGjI-I=");
+ background-position: center center;
+ background-repeat: no-repeat;
+ background-size: cover;
+ height:100%;
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("https://img.freepik.com/premium-photo/top-view-hands-holding-humanitarian-sign_23-2148733161.jpg?w=1380");
+ background-position: center center;
+ background-repeat: no-repeat;
+ background-size: cover;
+ height:100%;
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+        .login-box {
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        .login-box h2 {
+            text-align: center;
+        }
+        .login-box div {
+            margin-bottom: 15px;
+        }
+        .login-box label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            background-color: #884dd0;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .login-box button:hover {
+            background-color: #45a049;
+        }
+        .login-box p {
+            text-align: center;
+        }
+        .login-box a {
+            color: #4b64f7;
+            text-decoration: none;
+        }
+        .login-box a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        <form action="login.php" method="post">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div>
+                <button type="submit">Login</button>
+            </div>
+        </form>
+        <p>Don't have an account? <a href="register.html">Create one</a></p>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MASKED SUPPORT - Notifications</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .notification {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+        .reply-button {
+            margin-top: 10px;
+        }
+        .reply-form {
+            display: none;
+            margin-top: 10px;
+        }
+        .reply-message {
+            margin-top: 10px;
+            padding: 5px;
+            border-top: 1px solid #ccc;
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\aaa\1.jpg" alt="Invisible Shoulder" width="250" height="150"> 
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Notifications</h2>
+        <div id="notification-list">
+            
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const notificationList = document.getElementById('notification-list');
+
+            
+            const notifications = [
+                {
+                    id: 1,
+                    title: 'New Reply',
+                    message: 'Someone replied to your problem about anxiety.',
+                    time: '2 hours ago'
+                },
+                {
+                    id: 2,
+                    title: 'New Problem Submitted',
+                    message: 'A new problem about depression has been submitted.',
+                    time: '4 hours ago'
+                },
+                {
+                    id: 3,
+                    title: 'System Update',
+                    message: 'The system will undergo maintenance tonight at 12:00 AM.',
+                    time: '1 day ago'
+                }
+            ];
+
+        
+            function displayNotification(notification) {
+                const notificationDiv = document.createElement('div');
+                notificationDiv.className = 'notification';
+
+                const notificationTitle = document.createElement('p');
+                notificationTitle.innerHTML = `<strong>${notification.title}:</strong> ${notification.message}`;
+                notificationDiv.appendChild(notificationTitle);
+
+                const notificationTime = document.createElement('p');
+                notificationTime.innerHTML = `<em>${notification.time}</em>`;
+                notificationDiv.appendChild(notificationTime);
+
+                const replyButton = document.createElement('button');
+                replyButton.className = 'reply-button';
+                replyButton.textContent = 'Reply';
+                replyButton.dataset.notificationId = notification.id; 
+                notificationDiv.appendChild(replyButton);
+
+                const replyForm = document.createElement('div');
+                replyForm.className = 'reply-form';
+                replyForm.innerHTML = `
+                    <textarea placeholder="Write your reply here..." class="reply-text"></textarea>
+                    <button class="submit-reply">Submit</button>
+                `;
+                notificationDiv.appendChild(replyForm);
+
+                const replyMessages = document.createElement('div');
+                replyMessages.className = 'reply-messages';
+                notificationDiv.appendChild(replyMessages);
+
+                replyButton.addEventListener('click', function() {
+                    replyForm.style.display = 'block';
+                });
+
+                const submitReplyButton = replyForm.querySelector('.submit-reply');
+                submitReplyButton.addEventListener('click', function() {
+                    const replyText = replyForm.querySelector('.reply-text').value.trim();
+                    if (replyText) {
+                        const notificationId = replyButton.dataset.notificationId;
+                        
+                        let replies = JSON.parse(localStorage.getItem('replies')) || {};
+                        if (!replies[notificationId]) {
+                            replies[notificationId] = [];
+                        }
+                        replies[notificationId].push({ sender: 'You', message: replyText });
+                        localStorage.setItem('replies', JSON.stringify(replies));
+
+                        
+                        const replyMessage = document.createElement('div');
+                        replyMessage.className = 'reply-message';
+                        replyMessage.textContent = `You: ${replyText}`;
+                        replyMessages.appendChild(replyMessage);
+
+                        replyForm.querySelector('.reply-text').value = '';
+                        replyForm.style.display = 'none';
+                    } else {
+                        alert('Please enter a reply.');
+                    }
+                });
+
+            
+                const existingReplies = JSON.parse(localStorage.getItem('replies')) || {};
+                if (existingReplies[notification.id]) {
+                    existingReplies[notification.id].forEach(reply => {
+                        const replyMessage = document.createElement('div');
+                        replyMessage.className = 'reply-message';
+                        replyMessage.textContent = `${reply.sender}: ${reply.message}`;
+                        replyMessages.appendChild(replyMessage);
+                    });
+                }
+
+                notificationList.appendChild(notificationDiv);
+            }
+
+        
+            notifications.forEach(notification => {
+                displayNotification(notification);
+            });
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Create Account</title>
+    <style>
+        
+body {
+    background-image: url("https://img.freepik.com/free-vector/winning-against-coronavirus-concept_23-2148511637.jpg?uid=R155321689&ga=GA1.1.1364022464.1720616450&semt=ais_user");
+ background-position: center center;
+ background-repeat: no-repeat;
+ background-size: cover;
+ height:100%;
+
+}
+        .form-box {
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .form-box h2 {
+            text-align: center;
+        }
+        .form-box form {
+            max-width: 100%;
+        }
+        .form-box label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-box input[type="text"],
+        .form-box input[type="email"],
+        .form-box input[type="password"],
+        .form-box input[type="date"] {
+            width: calc(100% - 12px);
+            padding: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-box button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .form-box button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Create Account</h2>
+        <form action="register.php" method="post">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div>
+                <label for="new_username">Username:</label>
+                <input type="text" id="new_username" name="username" required>
+            </div>
+            <div>
+                <label for="new_password">Password:</label>
+                <input type="password" id="new_password" name="password" required>
+            </div>
+            <div>
+                <button type="submit">Create Account</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Settings - MASKED SUPPORT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        
+        .radio-group {
+            margin-bottom: 10px;
+        }
+        .radio-group input[type="radio"] {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\aaa\1.jpg" alt="Invisible Shoulder" width="250" height="150">
+            <h1>MASKED SUPPORT</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="signout.html">Sign Out</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Settings</h2>
+        <ul>
+            <li><a href="#">Saved Messages</a></li>
+            <li><a href="#help-section" id="help-link">Help</a></li>
+            <li><a href="#terms-section" id="terms-link">Terms & Conditions</a></li>
+            <li><a href="#feedback-section" id="feedback-link">Feedback Form</a></li>
+
+        </ul>
+
+        <section id="help-section" style="display: none;">
+            <div class="container">
+                <h2>Help</h2>
+                <h3>Overview</h3>
+                <p>Welcome to Anonymous Problem Sharing, a platform where you can share your problems anonymously and receive support from the community. Here’s a brief overview of how to navigate and use the website:</p>
+        
+                <h3>Home</h3>
+                <p>The Home page displays existing problems shared by users. You can browse through different categories using the sidebar.</p>
+        
+                <h3>Chats</h3>
+                <p>In the Chats section, you can participate in discussions and support others by replying to their problems. You can also submit your replies to ongoing chats here.</p>
+        
+                <h3>Categories</h3>
+                <p>Under each category (such as Mental Illness, Depression, Anxiety, and Experiences), you can share your specific problems and view replies from others.</p>
+        
+                <h3>Notifications</h3>
+                <p>The Notifications page keeps you updated on replies to your problems and other activities on the platform.</p>
+        
+                <h3>Settings</h3>
+                <p>In the Settings section, you can customize your user preferences and manage your account details.</p>
+        
+                <h3>Submitting a Problem</h3>
+                <p>To submit a problem, navigate to the relevant category, describe your problem in the provided text area, and click 'Submit'. Your problem will be posted anonymously for others to see and respond to.</p>
+        
+                <h3>Replying to Problems</h3>
+                <p>To reply to a problem, go to the Chats section, type your response in the reply form, and click 'Submit'. Your reply will be posted anonymously.</p>
+        
+                <p>If you have any further questions, feel free to reach out to our support team.</p>
+            </div>
+            
+        </section>
+
+        <section id="terms-section" style="display: none;">
+            <div class="container">
+                <h2>Terms & Conditions</h2>
+                <h3>User Eligibility</h3>
+
+                    <p>Users must be of legal age in their jurisdiction to use our services.
+                    Users are responsible for providing accurate and truthful information.</p>
+                    <h3>User Conduct</h3>
+                    
+                    <p>Respectful behavior towards others is mandatory.
+                    Prohibited activities include harassment, hate speech, and illegal behavior.
+                    Compliance with all applicable laws and regulations is required.</p>
+                    <h3>Anonymous Nature of Service</h3>
+                    
+                    <p>We provide anonymous chat services; however, complete anonymity cannot be guaranteed.
+                    Users should refrain from sharing personally identifiable information (PII).</p>
+                   <h3> Content Guidelines</h3>
+                    <p>
+                    Users are prohibited from sharing explicit, offensive, or illegal content.
+                    Intellectual property rights for user-generated content are respected.
+                    </p>
+                    <h3>Moderation and Monitoring</h3>
+                    <p>
+                    The website reserves the right to monitor user interactions.
+                    Inappropriate content may be removed, and users violating terms may be banned.
+                    Repeat violations may result in permanent account suspension.
+                   </p>
+                    <h3>Privacy Policy</h3>
+                    <p>
+                    Users' privacy is important; refer to our Privacy Policy for details on data collection, use, and protection.
+                    </p>
+                    <h3>Limitation of Liability</h3>
+                    <p>
+                    The website is not liable for damages resulting from the use or inability to use our services.
+                    Users agree to indemnify the website against any claims arising from their use of the platform.
+                    </p>
+                    <h3>Governing Law and Dispute Resolution</h3>
+                    <p>
+                    These terms are governed by the laws of [Jurisdiction].
+                    Any disputes shall be resolved through arbitration or in courts of [Jurisdiction].
+                   </p>
+                    <h3>Contact Information</h3>
+                    <p>
+                    For questions or concerns about these terms, please contact us at [Contact Email].
+                    This outline provides a comprehensive framework for the Terms and Conditions of an anonymous chat website, ensuring legal compliance and clarity for users.</p>
+                    </p>
+            </div>
+            
+        </section>
+
+        <section id="feedback-section" style="display: none;">
+            
+            <h3>Feedback Form</h3>
+            <form>
+                <label for="username">
+                    <i class="fa fa-solid fa-user"></i>
+                    userid
+                </label>
+                <input type="text" id="userid" name="userid" required>
+
+                <label for="email">
+                    <i class="fa fa-solid fa-envelope"></i>
+                    Email Address
+                </label>
+                <input type="email" id="email" name="email" required>
+
+                
+                <label>
+                    <i class="fa fa-solid fa-face-smile"></i>
+                    Do you satisfy with our service?
+                </label>
+                <div class="radio-group">
+                    <input type="radio" id="yes" name="satisfy" value="yes" checked>
+                    <label for="yes">Yes</label>
+
+                    <input type="radio" id="no" name="satisfy" value="no">
+                    <label for="no">No</label>
+                </div>
+
+                <label for="msg">
+                    <i class="fa fa-solid fa-comments" style="margin-right: 3px;"></i>
+                    Write your Suggestions:
+                </label>
+                <textarea id="msg" name="msg" rows="4" cols="10" required></textarea>
+
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('help-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            var helpSection = document.getElementById('help-section');
+            toggleSection(helpSection);
+        });
+
+        document.getElementById('terms-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            var termsSection = document.getElementById('terms-section');
+            toggleSection(termsSection);
+        });
+
+        document.getElementById('feedback-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            var feedbackSection = document.getElementById('feedback-section');
+            toggleSection(feedbackSection);
+        });
+
+        function toggleSection(section) {
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+            } else {
+                section.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign In - MASKED SUPPORT</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Anonymous Help</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="signin.html">Sign In</a></li> 
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Sign In</h2>
+        <form id="signin-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br><br>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required><br><br>
+            
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+document.getElementById('careerForm').addEventListener('submit', function(event) {
+    event.preventDefault(); 
+
+
+    var selectedPage = document.getElementById('interest').value;
+
+  
+    fetch(selectedPage)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.text();
+      })
+      .then(html => {
+        
+        var contentDiv = document.getElementById('careerResults');
+        contentDiv.innerHTML = html;
+      })
+      .catch(error => {
+        console.error('Error fetching page:', error);
+        var contentDiv = document.getElementById('careerResults');
+        contentDiv.innerHTML = '<p>Error loading page. Please try again later.</p>';
+      });
+    
+  });
+let problems = [
+    { id: 1, category: "Mental Illness", description: "I'm feeling overwhelmed with stress." },
+    { id: 2, category: "Depression", description: "Struggling with low mood lately." },
+    { id: 3, category: "Anxiety", description: "Dealing with anxiety attacks frequently." },
+];
+
+let replies = [
+    { problemId: 1, user: "User 3", message: "Reply to Problem 1" },
+    { problemId: 2, user: "User 4", message: "Reply to Problem 2" }
+];
+
+function renderProblemDescription(category) {
+    const categoryTitle = document.getElementById('category-title');
+    categoryTitle.innerText = category;
+
+    const problemListContainer = document.getElementById('problem-list');
+    problemListContainer.innerHTML = ''; 
+
+    problems.forEach(problem => {
+        if (problem.category === category) {
+            const problemElement = document.createElement('div');
+            problemElement.classList.add('problem');
+            problemElement.innerHTML = `<h3>${problem.category}</h3><p>${problem.description}</p>`;
+            problemListContainer.appendChild(problemElement);
+        }
+    });
+
+    const problemDescription = document.getElementById('problem-description');
+    const problemText = document.getElementById('problem-text');
+    const submitButton = document.getElementById('submit-problem');
+
+    submitButton.addEventListener('click', () => {
+        const newProblem = {
+            id: problems.length + 1,
+            category: category,
+            description: problemText.value.trim() 
+        };
+        problems.push(newProblem);
+        problemText.value = '';
+        const newProblemElement = document.createElement('div');
+        newProblemElement.classList.add('problem');
+        newProblemElement.innerHTML = `<h3>${newProblem.category}</h3><p>${newProblem.description}</p>`;
+        document.getElementById('problem-list').appendChild(newProblemElement);
+    });
+
+
+    const repliesContainer = document.getElementById('replies');
+    repliesContainer.innerHTML = '';
+    const currentProblemReplies = replies.filter(reply => reply.problemId === category); 
+    if (currentProblemReplies.length > 0) {
+        currentProblemReplies.forEach(reply => {
+            const replyElement = document.createElement('div');
+            replyElement.classList.add('reply');
+            replyElement.innerHTML = `<p>${reply.user}: ${reply.message}</p>`;
+            repliesContainer.appendChild(replyElement);
+        });
+    } else {
+        const noReplies = document.createElement('p');
+        noReplies.textContent = 'No replies yet.';
+        repliesContainer.appendChild(noReplies);
+    }
+}
+
+function getParameterByName(name) {
+    const url = new URL(window.location.href);
+    return url.searchParams.get(name);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const category = getParameterByName('category');
+    renderProblemDescription(category);
+});
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const notificationList = document.getElementById('notification-list');
+
+    
+    const notifications = [
+        {
+            id: 1,
+            title: 'New Reply',
+            message: 'Someone replied to your problem about mental illness.',
+            time: '2 hours ago'
+        },
+        {
+            id: 2,
+            title: 'New Problem Submitted',
+            message: 'i want some suggetions regrading depression.',
+            time: '4 hours ago'
+        },
+        {
+            id: 3,
+            title: 'System Update',
+            message: 'some had replied experiences you have shared .',
+            time: '1 day ago'
+        }
+    ];
+
+    
+    function displayNotification(notification) {
+        const notificationDiv = document.createElement('div');
+        notificationDiv.className = 'notification';
+
+        const notificationTitle = document.createElement('p');
+        notificationTitle.innerHTML = `<strong>${notification.title}:</strong> ${notification.message}`;
+        notificationDiv.appendChild(notificationTitle);
+
+        const notificationTime = document.createElement('p');
+        notificationTime.innerHTML = `<em>${notification.time}</em>`;
+        notificationDiv.appendChild(notificationTime);
+
+        const replyButton = document.createElement('button');
+        replyButton.className = 'reply-button';
+        replyButton.textContent = 'Reply';
+        replyButton.dataset.chatId = notification.id; 
+        notificationDiv.appendChild(replyButton);
+
+        
+        replyButton.addEventListener('click', function() {
+            const chatId = replyButton.dataset.chatId;
+            window.location.href = `chats.html?chatId=${chatId}`; 
+        });
+
+        notificationList.appendChild(notificationDiv);
+    }
+
+    
+    notifications.forEach(notification => {
+        displayNotification(notification);
+    });
+});
+
+
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const chatContainer = document.getElementById('chat-container');
+    const replyText = document.getElementById('reply-text');
+    const submitReplyButton = document.getElementById('submit-reply');
+
+    // chats
+    const chats = {
+        1: [
+            { sender: 'User1', message: 'I am experiencing anxiety. Any suggestions?' },
+            { sender: 'User2', message: 'Try to practice mindfulness and meditation.' }
+        ],
+        2: [
+            { sender: 'User1', message: 'I am feeling depressed. What should I do?' },
+            { sender: 'User2', message: 'It’s important to talk to a therapist or counselor.' }
+        ],
+        3: [
+            { sender: 'System', message: 'The system will undergo maintenance tonight at 12:00 AM.' }
+        ],
+        4: [
+            { sender: 'User3', message: 'I have been feeling very stressed due to work pressure.' },
+            { sender: 'User4', message: 'Try to manage your time better and take breaks when needed.' }
+        ],
+        5: [
+            { sender: 'User5', message: 'How do you deal with imposter syndrome?' },
+            { sender: 'User6', message: 'Remind yourself of your accomplishments and talk to a mentor.' }
+        ]
+    };
+
+    // Function to get URL query parameter
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    // Function to display chat messages
+    function displayChatMessages(chatId) {
+        chatContainer.innerHTML = '';
+        const messages = chats[chatId] || [];
+        messages.forEach(msg => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            messageDiv.textContent = `${msg.sender}: ${msg.message}`;
+            chatContainer.appendChild(messageDiv);
+        });
+    }
+
+    // Get the chatId from the URL
+    const chatId = getQueryParam('chatId');
+    if (chatId) {
+        displayChatMessages(chatId);
+    } else {
+        // Display a default message if no chatId is provided
+        chatContainer.innerHTML = '<p>Select a chat to view the messages.</p>';
+    }
+
+    // Handle reply submission
+    submitReplyButton.addEventListener('click', function() {
+        const replyTextValue = replyText.value.trim();
+        if (replyTextValue) {
+            // Normally, you would send the reply to the server here
+            console.log(`Reply submitted for chat ${chatId}: ${replyTextValue}`);
+            // Add the new message to the chat (this would normally be done after a successful server response)
+            if (!chats[chatId]) {
+                chats[chatId] = [];
+            }
+            chats[chatId].push({ sender: 'unknown', message: replyTextValue });
+            displayChatMessages(chatId);
+            replyText.value = '';
+        } else {
+            alert('Please enter a reply.');
+        }
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const signinForm = document.getElementById('signin-form');
+
+    signinForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        // Here you would typically send an AJAX request to your backend for authentication
+        // For demonstration purposes, let's assume a simple check
+        if (username === 'demo' && password === 'demo') {
+            alert('Sign in successful! Redirecting to Home page...');
+            window.location.href = 'index.html'; // Redirect to the Home page
+        } else {
+            alert('Invalid username or password. Please try again.');
+            // Optionally, clear input fields on incorrect login attempt
+            // document.getElementById('username').value = '';
+            // document.getElementById('password').value = '';
+        }
+    });
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const chatContainer = document.getElementById('message-replies-container');
+    
+    // Example chats with combined messages and replies
+    const chats = {
+        1: [
+            { sender: 'User1', message: 'I am experiencing anxiety. Any suggestions?' },
+            { sender: 'User2', message: 'Try to practice mindfulness and meditation.' },
+            { sender: 'User3', message: 'I agree, mindfulness helps a lot!' }
+        ],
+        2: [
+            { sender: 'User1', message: 'I am feeling depressed. What should I do?' },
+            { sender: 'User2', message: 'It’s important to talk to a therapist or counselor.' },
+            { sender: 'User3', message: 'Talking to friends also helps.' }
+        ],
+        // Add more chats as needed
+    }
+});
+
+    
+    // Function to get URL query parameter
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+    
+    // Function to display chat messages and replies
+    function displayChatMessages(chatId) {
+        chatContainer.innerHTML = '';
+        const messagesAndReplies = chats[chatId] || [];
+        messagesAndReplies.forEach(msg => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message-reply';
+            messageDiv.textContent = $(msg.sender); $(msg.message);
+            chatContainer.appendChild(messageDiv);
+        });
+    }
+
+
+
+
+
+// Function to handle sign in
+function signIn(username, password) {
+    // Perform authentication logic here (replace with actual authentication mechanism)
+    // For demonstration, using hardcoded credentials
+    if (username === 'user' && password === 'password') {
+        // Redirect to Home page after successful sign-in
+        window.location.href = 'index.html';
+    } else {
+        alert('Invalid username or password. Please try again.');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const signInForm = document.getElementById('signin-form');
+
+    signInForm.addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form submission
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        signIn(username, password); // Call signIn function with entered credentials
+    });
+
+    // Sign Up button functionality (if needed)
+    const signUpButton = document.getElementById('signup-button');
+    signUpButton.addEventListener('click', function() {
+        // Redirect to sign up page or handle sign up logic
+        alert('Sign up functionality is not implemented in this demo.');
+    });
+});
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const helpLink = document.getElementById('help-link');
+    const helpSection = document.getElementById('help-section');
+    const termsLink = document.getElementById('terms-link');
+    const termsSection = document.getElementById('terms-section');
+
+    helpLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleSection(helpSection);
+    });
+
+    termsLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleSection(termsSection);
+    });
+
+    function toggleSection(section) {
+        if (section.style.display === 'none') {
+            section.style.display = 'block';
+        } else {
+            section.style.display = 'none';
+        }
+    }
+});
+
+
+
+document.getElementById('submit-problem').addEventListener('click', function() {
+    var problemText = document.getElementById('problem-text').value;
+    if (problemText.trim() !== '') {
+        var chatBox = document.getElementById('chat-box');
+        var newMessage = document.createElement('div');
+        newMessage.className = 'chat-message';
+        newMessage.textContent = problemText;
+        chatBox.appendChild(newMessage);
+        document.getElementById('problem-text').value = '';
+    }
+});
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("https://media.istockphoto.com/id/905468588/photo/you-can-achieve-a-lot-more-as-a-team.jpg?s=612x612&w=0&k=20&c=CwiZu-pStNkTM5lg4cwblT1eBiLXRRHxn5jpqBGjI-I=");
+ background-position: center center;
+ background-repeat: no-repeat;
+ background-size: cover;
+ height:100%;
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    background-image: url("https://media.istockphoto.com/id/1069241568/photo/unity-and-teamwork-concept.jpg?s=612x612&w=0&k=20&c=Y4c3DRhFHuxH_TyEVKp6mAy7FwiikhuP-jfHKM6F3u0=");
+ background-position: center center;
+ background-repeat: no-repeat;
+ background-size: cover;
+ height:100%;
+
+  
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav ul {
+    list-style-type: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-right: 20px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+aside {
+    flex: 1;
+    margin-right: 20px;
+}
+
+aside h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+aside ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+aside ul li {
+    margin-bottom: 10px;
+}
+
+aside ul li a {
+    color: #fbfbfb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    flex: 3;
+}
+
+main h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#problem-list, #chat-box, #notification-list {
+    border: 1px solid #ccc;
+    padding: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#problem-list .problem {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+#chat-box .chat-message {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+#notification-list .notification {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+
+.container ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.container ul li {
+    margin-bottom: 10px;
+}
+
+.container ul li a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Style for sign-in form */
+#signin-form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#signin-form label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#signin-form input[type="text"],
+#signin-form input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#signin-form button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#signin-form button:hover {
+    background-color: #0056b3;
+}
+
+
+
+
+
+
+  
+
+
+

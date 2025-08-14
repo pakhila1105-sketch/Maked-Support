@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8; /* Light background */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* Header Styles */
+        header {
+            width: 100%;
+            background-color: #519beb; /* Blue background for the header */
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header img {
+            width: 120px; /* Reduced logo size */
+            height: auto;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #ffcc00; /* Hover color */
+        }
+
+        /* Form Box Styles */
+        .form-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            margin-top: 120px; /* Add margin to make space for fixed header */
+            border-radius: 10px;
+            background-color: #fff; /* White background for the form */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .form-box h2 {
+            font-size: 28px;
+            color: #007BFF; /* Blue color */
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .form-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .form-box input[type="text"],
+        .form-box input[type="email"],
+        .form-box input[type="password"],
+        .form-box input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-box button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007BFF; /* Blue button */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-box button:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+        }
+
+        .form-box input[type="text"]:focus,
+        .form-box input[type="email"]:focus,
+        .form-box input[type="password"]:focus,
+        .form-box input[type="date"]:focus {
+            border-color: #007BFF; /* Blue border on focus */
+            outline: none;
+        }
+
+        .dob-container {
+            position: relative;
+        }
+
+        .dob-error {
+            color: red;
+            font-size: 14px;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            display: none;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .form-box {
+                width: 90%;
+                padding: 20px;
+            }
+
+            .form-box h2 {
+                font-size: 24px;
+            }
+
+            .form-box input[type="text"],
+            .form-box input[type="email"],
+            .form-box input[type="password"],
+            .form-box input[type="date"] {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .form-box button {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <img src="C:\Users\HP\Desktop\logo.jpg" alt="Masked Support Logo" class="logo" />
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="chats.html">Chats</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Create Account Form -->
+    <div class="form-box">
+        <h2>Create Account</h2>
+        <form action="register.php" method="post">
+            <div>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Date of Birth Section -->
+            <div class="dob-container">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required min="1900-01-01" max="2023-12-31" onchange="checkAge()" />
+                <small id="dob-error" class="dob-error">You must be at least 18 years old to register.</small>
+            </div>
+
+            <div>
+                <label for="new_username">Username:</label>
+                <input type="text" id="new_username" name="username" placeholder="Choose a username" required>
+            </div>
+            <div>
+                <label for="new_password">Password:</label>
+                <input type="password" id="new_password" name="password" placeholder="Create a password" required>
+            </div>
+            <div>
+                <button type="submit">Create Account</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function checkAge() {
+            const dobInput = document.getElementById('dob');
+            const dobError = document.getElementById('dob-error');
+            const dobValue = new Date(dobInput.value);
+            const today = new Date();
+            const age = today.getFullYear() - dobValue.getFullYear();
+            const m = today.getMonth() - dobValue.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dobValue.getDate())) {
+                age--;
+            }
+            if (age < 18) {
+                dobError.style.display = 'block';
+                dobInput.setCustomValidity('You must be at least 18 years old to register.');
+            } else {
+                dobError.style.display = 'none';
+                dobInput.setCustomValidity('');
+            }
+        }
+    </script>
+
+</body>
+</html>
+
